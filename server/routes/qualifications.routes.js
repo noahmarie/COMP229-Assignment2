@@ -1,21 +1,22 @@
 import express from "express";
-import * as qualificationCtrl from "../controllers/qualification.controller.js";
+import * as qualCtrl from "../controllers/qualifications.controller.js";
+import authCtrl from "../controllers/auth.controller.js";
 
 const router = express.Router();
+const { requireSignin, requireAdmin } = authCtrl;
 
-router.route("/")
-  .get(qualificationCtrl.list)
-  .post(qualificationCtrl.create)
-  .delete(qualificationCtrl.removeAll);
+router
+  .route("/")
+  .get(qualCtrl.list)
+  .post(requireSignin, requireAdmin, qualCtrl.create)
+  .delete(requireSignin, requireAdmin, qualCtrl.removeAll);
 
-router.route("/:qualificationId")
-  .get(qualificationCtrl.read)
-  .put(qualificationCtrl.update)
-  .delete(qualificationCtrl.remove);
+router
+  .route("/:qualificationId")
+  .get(qualCtrl.read)
+  .put(requireSignin, requireAdmin, qualCtrl.update)
+  .delete(requireSignin, requireAdmin, qualCtrl.remove);
 
-router.param(
-  "qualificationId",
-  qualificationCtrl.qualificationByID
-);
+router.param("qualificationId", qualCtrl.qualificationByID);
 
 export default router;

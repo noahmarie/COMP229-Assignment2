@@ -1,17 +1,21 @@
 import express from "express";
 import * as projectCtrl from "../controllers/project.controller.js";
+import authCtrl from "../controllers/auth.controller.js";
 
 const router = express.Router();
+const { requireSignin, requireAdmin } = authCtrl;
 
-router.route("/")
+router
+  .route("/")
   .get(projectCtrl.list)
-  .post(projectCtrl.create)
-  .delete(projectCtrl.removeAll);
+  .post(requireSignin, requireAdmin, projectCtrl.create)
+  .delete(requireSignin, requireAdmin, projectCtrl.removeAll);
 
-router.route("/:projectId")
+router
+  .route("/:projectId")
   .get(projectCtrl.read)
-  .put(projectCtrl.update)
-  .delete(projectCtrl.remove);
+  .put(requireSignin, requireAdmin, projectCtrl.update)
+  .delete(requireSignin, requireAdmin, projectCtrl.remove);
 
 router.param("projectId", projectCtrl.projectByID);
 

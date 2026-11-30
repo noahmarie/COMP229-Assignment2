@@ -13,6 +13,13 @@ const UserSchema = new mongoose.Schema({
     match: [/.+\@.+\..+/, "Please fill a valid email address"],
     required: "Email is required",
   },
+  // NEW: role decides what the user may do. Everyone who signs up is "user";
+  // the admin is created by server/seedAdmin.js
+  role: {
+    type: String,
+    enum: ["user", "admin"],
+    default: "user",
+  },
   created: {
     type: Date,
     default: Date.now,
@@ -32,7 +39,6 @@ UserSchema.virtual("password")
     this._password = password;
     this.salt = this.makeSalt();
     this.hashed_password = this.encryptPassword(password);
-    //this.hashed_password = password;
   })
   .get(function () {
     return this._password;
@@ -67,4 +73,3 @@ UserSchema.methods = {
 };
 
 export default mongoose.model("User", UserSchema);
-
