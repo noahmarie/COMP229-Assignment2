@@ -12,7 +12,7 @@ mongoose
     console.log("Connected to the database!");
   });
 mongoose.connection.on("error", () => {
-  throw new Error(`unable to connect to database: ${config.mongoUri}`);
+  throw new Error(`unable to connect to database`);
 });
 app.get("/", (req, res) => {
   res.json({ message: "Welcome to My Portfolio application." });
@@ -23,3 +23,4 @@ app.listen(config.port, (err) => {
   }
   console.info("Server started on port %s.", config.port);
 });
+
